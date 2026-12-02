@@ -1,0 +1,28 @@
+[build]
+  command = "npx prisma generate && next build"
+  publish = ".next"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
+
+# Canonical 301 Redirect: Force HTTP to HTTPS on apex domain
+[[redirects]]
+  from = "http://bpma.org.in/*"
+  to = "https://bpma.org.in/:splat"
+  status = 301
+  force = true
+
+# Canonical 301 Redirect: www to apex domain (HTTPS)
+[[redirects]]
+  from = "https://www.bpma.org.in/*"
+  to = "https://bpma.org.in/:splat"
+  status = 301
+  force = true
+
+# Canonical 301 Redirect: www to apex domain (HTTP)
+[[redirects]]
+  from = "http://www.bpma.org.in/*"
+  to = "https://bpma.org.in/:splat"
+  status = 301
+  force = true
+

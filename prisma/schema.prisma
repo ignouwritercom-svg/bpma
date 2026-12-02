@@ -1,0 +1,284 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id          String       @id @default(cuid())
+  clerkId     String       @unique
+  email       String       @unique
+  mobile      String       @unique
+  password    String?
+  name        String
+  role        String       @default("practitioner")
+  refId       String       @unique
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  application Application?
+  partner     Partner?
+}
+
+model Application {
+  id                String            @id @default(cuid())
+  userId            String            @unique
+  fullName          String
+  fatherName        String
+  dateOfBirth       DateTime
+  gender            String
+  address           String
+  city              String
+  state             String
+  pincode           String
+  mobile            String
+  email             String
+  qualification     String
+  specialization    String            @default("Physiotherapist")
+  university        String
+  yearOfPassing     Int
+  rollNumber        String?
+  previousRegNo     String?
+  membershipType    MembershipType    @default(PRACTITIONER)
+  membershipNumber  String?           @unique
+  refId             String?
+  photoUrl          String?
+  degreeUrl         String?
+  marksheetUrl      String?
+  idProofUrl        String?
+  marksheet10Url    String?
+  marksheet12Url    String?
+  aadhaarBackUrl    String?
+  otherDoc1Url      String?
+  otherDoc2Url      String?
+  nameRefCode       String?
+  status            ApplicationStatus @default(DRAFT)
+  examScore         Int?
+  examTotal         Int?
+  examPassed        Boolean?
+  examPassedAt      DateTime?
+  certificate1Url   String?
+  certificate2Url   String?
+  idCardUrl         String?
+  notaryUrl         String?
+  uploadedNotaryUrl String?
+  issueDate         DateTime?
+  expiryDate        DateTime?
+  isLifetime        Boolean           @default(false)
+  feeSlipUrl        String?
+  adminNote         String?
+  reviewedAt        DateTime?
+  reviewedBy        String?
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+  user              User              @relation(fields: [userId], references: [id])
+  payment           Payment?
+
+  @@index([status])
+}
+
+model Payment {
+  id                String      @id @default(cuid())
+  applicationId     String      @unique
+  razorpayOrderId   String      @unique
+  razorpayPaymentId String?
+  amount            Int
+  currency          String      @default("INR")
+  status            String      @default("pending")
+  method            String?
+  paidAt            DateTime?
+  feeSlipGenerated  Boolean     @default(false)
+  createdAt         DateTime    @default(now())
+  application       Application @relation(fields: [applicationId], references: [id])
+}
+
+model ExamQuestion {
+  id            String   @id @default(cuid())
+  question      String
+  optionA       String
+  optionB       String
+  optionC       String
+  optionD       String
+  correctAnswer String
+  category      String
+  difficulty    String   @default("medium")
+  isActive      Boolean  @default(true)
+  courseCode    String   @default("Physiotherapist")
+  createdAt     DateTime @default(now())
+}
+
+model ExamAttempt {
+  id             String   @id @default(cuid())
+  applicationId  String
+  answers        Json
+  score          Int
+  totalQuestions Int
+  passed         Boolean
+  attemptedAt    DateTime @default(now())
+
+  @@index([applicationId])
+}
+
+model Partner {
+  id               String           @id @default(cuid())
+  userId           String           @unique
+  organizationName String
+  type             String
+  state            String
+  referralCode     String           @unique
+  isActive         Boolean          @default(true)
+  createdAt        DateTime         @default(now())
+  user             User             @relation(fields: [userId], references: [id])
+  students         PartnerStudent[]
+}
+
+model PartnerStudent {
+  id            String   @id @default(cuid())
+  partnerId     String
+  studentName   String
+  email         String
+  mobile        String
+  qualification String
+  marks         Json?
+  applicationId String?
+  createdAt     DateTime @default(now())
+  partner       Partner  @relation(fields: [partnerId], references: [id])
+
+  @@index([partnerId])
+}
+
+model Notice {
+  id           String   @id @default(cuid())
+  title        String
+  titleHindi   String?
+  content      String
+  contentHindi String?
+  type         String   @default("general")
+  isPopup      Boolean  @default(false)
+  isActive     Boolean  @default(true)
+  publishedAt  DateTime @default(now())
+  createdAt    DateTime @default(now())
+
+  @@index([publishedAt])
+}
+
+model SeoMeta {
+  id             String   @id @default(cuid())
+  pageKey        String   @unique
+  title          String
+  description    String
+  keywords       String?
+  canonicalUrl   String?
+  structuredData String?
+  updatedAt      DateTime @updatedAt
+}
+
+model Setting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+model OfficialDocument {
+  id        String   @id @default(cuid())
+  title     String
+  code      String
+  desc      String
+  size      String
+  type      String
+  fileUrl   String
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Blog {
+  id               String    @id @default(cuid())
+  title            String
+  slug             String    @unique
+  content          String
+  excerpt          String?
+  featuredImageUrl String?
+  category         String?
+  tags             String
+  seoTitle         String?
+  seoDescription   String?
+  ogImage          String?
+  canonicalUrl     String?
+  structuredData   String?
+  robots           String?   @default("index, follow")
+  status           String    @default("DRAFT")
+  publishedAt      DateTime?
+  authorId         String
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@index([createdAt])
+}
+
+model Page {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  content          String
+  category         String   @default("General")
+  featuredImageUrl String?
+  seoTitle         String?
+  seoDescription   String?
+  ogImage          String?
+  canonicalUrl     String?
+  structuredData   String?
+  robots           String?  @default("index, follow")
+  isActive         Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([createdAt])
+}
+
+enum ApplicationStatus {
+  DRAFT
+  SUBMITTED
+  DOCUMENTS_PENDING
+  UNDER_REVIEW
+  EXAM_PENDING
+  APPROVED
+  REJECTED
+  RENEWAL_PENDING
+}
+
+enum MembershipType {
+  PRACTITIONER
+  STUDENT
+  ASSOCIATE
+  LIFE
+}
+
+model PartnerInquiry {
+  id                   String   @id @default(cuid())
+  organizationName     String
+  institutionType      String
+  website              String?
+  officialEmail        String
+  officialPhone        String
+  address              String
+  authorizedPersonName String
+  designation          String
+  authorizedMobile     String
+  authorizedEmail      String
+  details              String?
+  registrationDocUrl  String?
+  idProofUrl           String?
+  logoUrl              String?
+  otherDocUrl          String?
+  status               String   @default("PENDING")
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+
+  @@index([createdAt])
+}
+

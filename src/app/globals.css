@@ -1,0 +1,215 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #1A3A8F;
+  --color-teal: #0D7377;
+  --color-gold: #C8992A;
+  --color-green: #1B7F4F;
+  --color-red: #C0392B;
+  --color-orange: #E67E22;
+  --color-grey-50: #F8F9FA;
+  --color-grey-100: #F1F3F5;
+  --color-grey-200: #E9ECEF;
+  --color-grey-400: #ADB5BD;
+  --color-grey-600: #6C757D;
+  --color-grey-800: #343A40;
+  
+  --font-sora: var(--font-sora), sans-serif;
+  --font-dm-sans: var(--font-dm-sans), sans-serif;
+}
+
+:root {
+  --background: #FFFFFF;
+  --foreground: #111827;
+}
+
+body {
+  font-family: var(--font-dm-sans);
+  background-color: var(--background);
+  color: var(--foreground);
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-sora);
+  font-weight: 800;
+  color: #1A3A8F;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-sora);
+  font-weight: 600;
+  color: #343A40;
+}
+
+/* Custom premium styles */
+
+button, 
+.btn-primary, 
+.btn-secondary, 
+.btn-success, 
+.btn-danger {
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+button:active, 
+.btn-primary:active, 
+.btn-secondary:active, 
+.btn-success:active, 
+.btn-danger:active {
+  transform: scale(0.96) !important;
+}
+
+.btn-primary {
+  background-color: #1A3A8F;
+  color: #FFFFFF;
+  font-family: var(--font-sora);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-primary:hover {
+  background-color: #0F2B5C;
+  box-shadow: 0 4px 12px rgba(26, 58, 143, 0.25);
+}
+
+.btn-secondary {
+  border: 1px solid #1A3A8F;
+  color: #1A3A8F;
+  font-family: var(--font-sora);
+  font-weight: 700;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-secondary:hover {
+  background-color: #F8F9FA;
+  box-shadow: 0 4px 12px rgba(26, 58, 143, 0.08);
+}
+
+.btn-success {
+  background-color: #1B7F4F;
+  color: #FFFFFF;
+  font-family: var(--font-sora);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-success:hover {
+  background-color: #125434;
+  box-shadow: 0 4px 12px rgba(27, 127, 79, 0.25);
+}
+
+.btn-danger {
+  background-color: #C0392B;
+  color: #FFFFFF;
+  font-family: var(--font-sora);
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+}
+
+.btn-danger:hover {
+  background-color: #8C291F;
+  box-shadow: 0 4px 12px rgba(192, 57, 43, 0.25);
+}
+
+/* Animations and custom helpers */
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  animation: marquee 45s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Premium Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pulseGlow {
+  0% {
+    box-shadow: 0 4px 20px -2px rgba(26, 58, 143, 0.08), 0 0 0 1px rgba(212, 175, 55, 0.15);
+  }
+  100% {
+    box-shadow: 0 12px 30px -4px rgba(26, 58, 143, 0.18), 0 0 0 2px rgba(212, 175, 55, 0.35);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+.hover-glow-gold:hover {
+  animation: pulseGlow 1.5s infinite alternate ease-in-out;
+}
+
+.delay-75 { animation-delay: 75ms; }
+.delay-100 { animation-delay: 100ms; }
+.delay-150 { animation-delay: 150ms; }
+.delay-200 { animation-delay: 200ms; }
+.delay-300 { animation-delay: 300ms; }
+.delay-500 { animation-delay: 500ms; }
+
+/* Custom premium styles */
+.card-premium {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(229, 231, 235, 0.9);
+  border-radius: 16px;
+  box-shadow: 0 4px 20px -2px rgba(15, 43, 92, 0.04), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-premium:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px -4px rgba(15, 43, 92, 0.12), 0 4px 12px -2px rgba(212, 175, 55, 0.15);
+  border-color: rgba(212, 175, 55, 0.4);
+}
+
+/* Global Section Styling for Consistency */
+.section-heading-main {
+  font-family: var(--font-sora);
+  font-weight: 900;
+  color: #1A3A8F;
+  letter-spacing: -0.02em;
+}
+
+.section-subtitle-main {
+  font-family: var(--font-sora);
+  color: #C8992A;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
