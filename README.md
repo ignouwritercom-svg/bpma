@@ -42,6 +42,17 @@ Use Node.js 24 (the locally verified major version), Nginx, and PM2. Install Nod
 and PM2 using aaPanel and make their commands available in your terminal.
 Run the application under a dedicated site user with write access to this project.
 
+BPMA uses port **7000** on aaPanel. Port 3000 is already occupied by the separate
+`india-yoga` project on the server; leave that process running.
+
+When aaPanel manages BPMA, install dependencies and build as described below, then
+set its run script to **start:aapanel**, package manager to **npm**, project port to
+**7000**, and run user to **www**. The script explicitly binds Next.js to
+`127.0.0.1:7000`. Enable boot persistence, start BPMA through the panel, and set its
+domain Mapping to the same port. Use **Project log** for startup errors.
+Skip the manual PM2 start, startup, and restart commands below when aaPanel manages
+the process; use the panel's service controls instead.
+
 ### First deployment
 
 In the aaPanel terminal, use your actual site folder in place of `/www/wwwroot/bpma`:
@@ -69,26 +80,26 @@ npm ci --include=dev
 npm run build
 pm2 start ecosystem.config.cjs
 pm2 save
-curl -I http://127.0.0.1:3000
+curl -I http://127.0.0.1:7000
 ```
 
 Run `pm2 startup` and execute the command it prints for your site user, then run
 `pm2 save` again to restore the app after a server reboot. If PM2 is managed by
 aaPanel, configure its equivalent boot persistence there. Use one process manager
-for this app to avoid duplicate processes competing for port 3000.
+for this app to avoid duplicate processes competing for port 7000.
 
 ### Domain and HTTPS
 
 Follow the [aaPanel Node.js project guide](https://www.aapanel.com/docs/Function/Node.html)
 or [reverse proxy guide](https://www.aapanel.com/docs/Function/proxy.html).
-Create a domain site and proxy it to `http://127.0.0.1:3000`. The app is already
+Create a domain site and proxy it to `http://127.0.0.1:7000`. The app is already
 managed by PM2 above, so do not create a second Node process in the panel.
 
 Set these directives in the site's existing Nginx proxy location, retaining the
 panel's other required directives:
 
 ```nginx
-proxy_pass http://127.0.0.1:3000;
+proxy_pass http://127.0.0.1:7000;
 proxy_http_version 1.1;
 proxy_set_header Host $host;
 proxy_set_header X-Forwarded-Host $host;
