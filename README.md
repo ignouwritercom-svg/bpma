@@ -48,10 +48,21 @@ BPMA uses port **7000** on aaPanel. Port 3000 is already occupied by the separat
 When aaPanel manages BPMA, install dependencies and build as described below, then
 set its run script to **start:aapanel**, package manager to **npm**, project port to
 **7000**, and run user to **www**. The script explicitly binds Next.js to
-`127.0.0.1:7000`. Enable boot persistence, start BPMA through the panel, and set its
+`0.0.0.0:7000`. Enable boot persistence, start BPMA through the panel, and set its
 domain Mapping to the same port. Use **Project log** for startup errors.
 Skip the manual PM2 start, startup, and restart commands below when aaPanel manages
 the process; use the panel's service controls instead.
+
+Keep the Nginx upstream at `http://127.0.0.1:7000`. The Node listener uses
+`0.0.0.0` because Next.js normalizes a `127.0.0.1` request URL to `localhost`.
+Clerk decorates a normal continuation with a rewrite to that normalized URL;
+Next.js then treats it as external when the server's initial URL still contains
+`127.0.0.1`, causing requests to proxy back to the same server repeatedly. The
+explicit `0.0.0.0` hostname keeps that continuation internal. Keep port 7000 closed
+to external traffic in the firewall; serve public requests through Nginx.
+
+For aaPanel runtime errors, the log on this server is
+`/www/wwwlogs/nodejs/bpma.log`. Nginx access and error logs are separate files.
 
 ### First deployment
 
